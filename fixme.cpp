@@ -1,3 +1,4 @@
+#include <stdexcept>
 #include "SessionAgregator.h"
 #include "../settings/Settings.h"
 #include "../db/DbConnection.h"
@@ -47,7 +48,11 @@ bool SessionAgregator::diffMoreTtl(tm creationTime) {
 }
 
 Session SessionAgregator::getSessionById(std::string id) {
-    return currentConnections[id];
+    auto session = currentConnections.find(id);
+    if (session == currentConnections.end()) {
+        throw std::out_of_range("Session not found");
+    }
+    return session->second;
 }
 
 std::string SessionAgregator::createSession(web::json::value value) {
