@@ -105,7 +105,7 @@ Session SessionAgregator::getFieldsFromSession(std::string &userLogin) {
 }
 
 tm SessionAgregator::getCurrentTime() {
-    time_t seconds = time(NULL);
+    time_t seconds = time(nullptr);
     tm timeinfo = *localtime(&seconds);
     return timeinfo;
 }
