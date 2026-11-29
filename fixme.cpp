@@ -47,7 +47,7 @@ bool SessionAgregator::diffMoreTtl(tm creationTime) {
 }
 
 Session SessionAgregator::getSessionById(std::string id) {
-    return currentConnections[id];
+    return currentConnections.at(id);
 }
 
 std::string SessionAgregator::createSession(web::json::value value) {
